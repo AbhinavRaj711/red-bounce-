@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bounce Classic — Red Ball Remake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Top Retro-Modern HUD -->
+    <header id="hud" aria-label="Game status">
+      <div class="hud-group">
+        <div class="hud-label">LIVES</div>
+        <div id="hud-lives" class="lives-row" aria-label="Remaining lives"></div>
+      </div>
+      <div class="hud-group">
+        <div class="hud-label">RINGS</div>
+        <div id="hud-rings" class="hud-value">0 / 0</div>
+      </div>
+      <div class="hud-group">
+        <div class="hud-label">SCORE</div>
+        <div id="hud-score" class="hud-value">0000</div>
+      </div>
+      <div class="hud-group">
+        <div class="hud-label">LEVEL</div>
+        <div id="hud-level" class="hud-value">1 / 3</div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-mute" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="Pause (P / Esc)" aria-label="Pause Game">⏸</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Stage -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+
+      <!-- Start / Level Select Overlay -->
+      <section id="overlay-start" class="overlay active">
+        <div class="panel">
+          <div class="logo-badge">
+            <span class="mini-ball-logo"></span>
+            <h1>BOUNCE</h1>
+          </div>
+          <p class="subtitle">Classic Red Ball Platformer Remake</p>
+
+          <div class="level-select">
+            <h2>Select Level</h2>
+            <div class="level-buttons">
+              <button class="lvl-btn" data-level="0">
+                <span class="lvl-num">1</span>
+                <span class="lvl-name">Terracotta Hills</span>
+              </button>
+              <button class="lvl-btn" data-level="1">
+                <span class="lvl-num">2</span>
+                <span class="lvl-name">Aqua Caverns</span>
+              </button>
+              <button class="lvl-btn" data-level="2">
+                <span class="lvl-num">3</span>
+                <span class="lvl-name">Skyline Gauntlet</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-play" class="primary-btn">PLAY LEVEL 1</button>
+
+          <div class="controls-hint">
+            <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> Roll</span>
+            <span><kbd>↑</kbd> <kbd>W</kbd> <kbd>Space</kbd> Jump / Hold for Bounce</span>
+            <span><kbd>P</kbd> / <kbd>Esc</kbd> Pause</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="overlay-pause" class="overlay">
+        <div class="panel compact">
+          <h2>PAUSED</h2>
+          <div class="btn-stack">
+            <button id="btn-resume" class="primary-btn">Resume</button>
+            <button id="btn-restart-level" class="secondary-btn">Restart Level</button>
+            <button id="btn-menu-pause" class="secondary-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="overlay-gameover" class="overlay">
+        <div class="panel compact">
+          <h2 class="danger-text">GAME OVER</h2>
+          <p id="gameover-stats" class="stats-text">Score: 0</p>
+          <div class="btn-stack">
+            <button id="btn-retry" class="primary-btn">Try Again</button>
+            <button id="btn-menu-gameover" class="secondary-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Complete / Victory Overlay -->
+      <section id="overlay-victory" class="overlay">
+        <div class="panel compact">
+          <h2 id="victory-title" class="success-text">LEVEL CLEAR!</h2>
+          <p id="victory-stats" class="stats-text"></p>
+          <div class="btn-stack">
+            <button id="btn-next-level" class="primary-btn">Next Level</button>
+            <button id="btn-menu-victory" class="secondary-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast banner for gate unlock / checkpoints / power-ups -->
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </main>
+
+    <!-- Responsive Mobile Touch Controls -->
+    <footer id="touch-controls" aria-label="Touch controls">
+      <div class="touch-dpad">
+        <button id="touch-left" class="touch-btn" aria-label="Move Left">◀</button>
+        <button id="touch-right" class="touch-btn" aria-label="Move Right">▶</button>
+      </div>
+      <div class="touch-jump-wrap">
+        <button id="touch-jump" class="touch-btn jump-btn" aria-label="Jump">▲</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="physics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
